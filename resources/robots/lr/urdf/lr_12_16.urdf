@@ -1,0 +1,906 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="lr">
+    <mujoco>
+    <compiler meshdir="../meshes/" balanceinertia="true" discardvisual="false" fusestatic="false"/>
+  </mujoco>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0071857 -0.0066153 0.0048874"
+        rpy="0 0 0" />
+      <mass
+        value="35.68238798" />
+      <inertia
+        ixx="0.35226977"
+        ixy="-0.00063631"
+        ixz="-0.08873202"
+        iyy="1.59440681"
+        iyz=" -0.00176696"
+        izz="1.71052833" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="FL_hip">
+    <inertial>
+      <origin
+        xyz="0.053504 0.012415 -1.0281E-08"
+        rpy="0 0 0" />
+      <mass
+        value="2.77093043" />
+      <inertia
+        ixx="0.00515118"
+        ixy="-0.00007284"
+        ixz="0.00000032"
+        iyy="0.00815658"
+        iyz="0.00000021"
+        izz="0.00660337" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LF_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.07 0 0"
+        rpy="1.57 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_hip_joint"
+    type="revolute">
+    <origin
+      xyz="0.2555 0.072 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="FL_hip" />
+    <axis
+      xyz="1 0 0" />
+    <limit lower="-0.698" upper="0.698" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="FL_thigh">
+    <inertial>
+      <origin
+        xyz="-0.010665 0.10447 -0.098926"
+        rpy="0 0 0" />
+      <mass
+        value="4.55578824" />
+      <inertia
+        ixx="0.06207819"
+        ixy="0.00089451"
+        ixz="-0.00341602"
+        iyy="0.06100204"
+        iyz="0.00764167"
+        izz="0.01137064" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LF_thigh_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LF_thigh_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="0.0875 0.0395 0"
+      rpy="0 0 0" />
+    <parent
+      link="FL_hip" />
+    <child
+      link="FL_thigh" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.840" upper="2.840" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="FL_calf">
+    <inertial>
+      <origin
+        xyz="0.020605 2.0212E-05 -0.17304"
+        rpy="0 0 0" />
+      <mass
+        value="0.64861658" />
+      <inertia
+        ixx="0.00990088"
+        ixy="0.00000010"
+        ixz="0.00068624"
+        iyy="0.01008255"
+        iyz="-0.00000231"
+        izz="0.00032334" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LF_calf_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LF_calf_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_calf_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.1218 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="FL_thigh" />
+    <child
+      link="FL_calf" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.76634" upper="-0.68067" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="FL_FOOT">
+    <inertial>
+      <origin
+        xyz="-0.0069944 -5.1023E-08 -0.0064736"
+        rpy="0 0 0" />
+      <mass
+        value="0.17599179" />
+      <inertia
+        ixx="0.00011775"
+        ixy="0.00000000"
+        ixz="0.00002720"
+        iyy="0.00011093"
+        iyz="0.00000000"
+        izz="0.00011386" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LF_FOOT.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LF_FOOT.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FL_fixed"
+    type="fixed" dont_collapse="true">
+    <origin
+      xyz="0 0 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="FL_calf" />
+    <child
+      link="FL_FOOT" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="FR_hip">
+    <inertial>
+      <origin
+        xyz="0.053504 -0.012415 1.029E-08"
+        rpy="0 0 0" />
+      <mass
+        value="2.77093043" />
+      <inertia
+        ixx="0.00515118"
+        ixy="0.00007284"
+        ixz="-0.00000032"
+        iyy="0.00815658"
+        iyz="0.00000021"
+        izz="0.00660337" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RF_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.07 0 0"
+        rpy="1.57 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.04" />
+      </geometry>
+  </link>
+  <joint
+    name="FR_hip_joint"
+    type="revolute">
+    <origin
+      xyz="0.2555 -0.072 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="FR_hip" />
+    <axis
+      xyz="1 0 0" />
+    <limit lower="-0.698" upper="0.698" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="FR_thigh">
+    <inertial>
+      <origin
+        xyz="-0.010416 -0.10536 -0.097844"
+        rpy="0 0 0" />
+      <mass
+        value="4.55578824" />
+      <inertia
+        ixx="0.06059493"
+        ixy="-0.00070909"
+        ixz="-0.00293675"
+        iyy="0.05962767"
+        iyz="-0.00735614"
+        izz="0.01112703" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RF_thigh_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RF_thigh_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FR_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="0.0875 -0.0395 0"
+      rpy="0 0 0" />
+    <parent
+      link="FR_hip" />
+    <child
+      link="FR_thigh" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.840" upper="2.840" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="FR_calf">
+    <inertial>
+      <origin
+        xyz="0.020605 2.0212E-05 -0.17304"
+        rpy="0 0 0" />
+      <mass
+        value="0.64861658" />
+      <inertia
+        ixx="0.00990088"
+        ixy="0.00000010"
+        ixz="0.00068624"
+        iyy="0.01008255"
+        iyz="-0.00000231"
+        izz="0.00032334" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RF_calf_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RF_calf_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FR_calf_joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.1223 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="FR_thigh" />
+    <child
+      link="FR_calf" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.76634" upper="-0.68067" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="FR_FOOT">
+    <inertial>
+      <origin
+        xyz="-0.0069944 -5.1023E-08 -0.0064736"
+        rpy="0 0 0" />
+      <mass
+        value="0.17599179" />
+      <inertia
+        ixx="0.00011775"
+        ixy="0.00000000"
+        ixz="0.00002720"
+        iyy="0.00011093"
+        iyz="0.00000000"
+        izz="0.00011386" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RF_FOOT.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RF_FOOT.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="FR_fixed"
+    type="fixed" dont_collapse="true">
+    <origin
+      xyz="0 0 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="FR_calf" />
+    <child
+      link="FR_FOOT" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="RL_hip">
+    <inertial>
+      <origin
+        xyz="-0.053504 0.012415 1.0289E-08"
+        rpy="0 0 0" />
+      <mass
+        value="2.77093043" />
+      <inertia
+        ixx="0.00515118"
+        ixy="0.00007274"
+        ixz="0.00000383"
+        iyy="0.00815299"
+        iyz="0.00007452"
+        izz="0.00660696" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LH_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0.07 0 0"
+        rpy="1.57 0 0" />
+      <geometry>
+        <cylinder radius="0.06" length="0.04" />
+      </geometry>
+  </link>
+  <joint
+    name="RL_hip_joint"
+    type="revolute">
+    <origin
+      xyz="-0.2555 0.072 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="RL_hip" />
+    <axis
+      xyz="1 0 0" />
+    <limit lower="-0.698" upper="0.698" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="RL_thigh">
+    <inertial>
+      <origin
+        xyz="-0.010665 0.10447 -0.098926"
+        rpy="0 0 0" />
+      <mass
+        value="4.55578824" />
+      <inertia
+        ixx="0.06207819"
+        ixy="0.00089451"
+        ixz="-0.00341602"
+        iyy="0.06100204"
+        iyz="0.00764167"
+        izz="0.01137064" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LH_thigh_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LH_thigh_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RL_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="-0.0875 0.0395 0"
+      rpy="0 0 0" />
+    <parent
+      link="RL_hip" />
+    <child
+      link="RL_thigh" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.840" upper="2.840" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="RL_calf">
+    <inertial>
+      <origin
+        xyz="0.020605 2.0212E-05 -0.17304"
+        rpy="0 0 0" />
+      <mass
+        value="0.64861658" />
+      <inertia
+        ixx="0.00990088"
+        ixy="0.00000010"
+        ixz="0.00068624"
+        iyy="0.01008255"
+        iyz="-0.00000231"
+        izz="0.00032334" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LH_calf_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LH_calf_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RL_calf_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.1218 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="RL_thigh" />
+    <child
+      link="RL_calf" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.76634" upper="-0.68067" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="RL_FOOT">
+    <inertial>
+      <origin
+        xyz="-0.0069944 -5.1023E-08 -0.0064736"
+        rpy="0 0 0" />
+      <mass
+        value="0.17599179" />
+      <inertia
+        ixx="0.00011775"
+        ixy="0.00000000"
+        ixz="0.00002720"
+        iyy="0.00011093"
+        iyz="0.00000000"
+        izz="0.00011386" />
+      
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LH_FOOT.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/LH_FOOT.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RL_fixed"
+    type="fixed" dont_collapse="true">
+    <origin
+      xyz="0 0 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="RL_calf" />
+    <child
+      link="RL_FOOT" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="RR_hip">
+    <inertial>
+      <origin
+        xyz="-0.053504 -0.012415 -1.0288E-08"
+        rpy="0 0 0" />
+      <mass
+        value="2.77093043" />
+      <inertia
+        ixx="0.00515118"
+        ixy="-0.00007284"
+        ixz="-0.00000032"
+        iyy="0.00815658"
+        iyz="-0.00000021"
+        izz="0.00660337" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_hip_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_hip_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RR_hip_joint"
+    type="revolute">
+    <origin
+      xyz="-0.2555 -0.072 0"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="RR_hip" />
+    <axis
+      xyz="1 0 0" />
+    <limit lower="-0.698" upper="0.698" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="RR_thigh">
+    <inertial>
+      <origin
+        xyz="-0.010416 -0.10536 -0.097844"
+        rpy="0 0 0" />
+      <mass
+        value="4.55578824" />
+      <inertia
+        ixx="0.06059493"
+        ixy="-0.00084972"
+        ixz="-0.00289919"
+        iyy="0.05880734"
+        iyz="-0.00965539"
+        izz="0.01194737" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_thigh_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_thigh_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RR_thigh_joint"
+    type="revolute">
+    <origin
+      xyz="-0.0875 -0.0395 0"
+      rpy="0 0 0" />
+    <parent
+      link="RR_hip" />
+    <child
+      link="RR_thigh" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.840" upper="2.840" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="RR_calf">
+    <inertial>
+      <origin
+        xyz="0.020605 2.0212E-05 -0.17304"
+        rpy="0 0 0" />
+      <mass
+        value="0.64861658" />
+      <inertia
+        ixx="0.00990088"
+        ixy="0.00003315"
+        ixz="0.00068544"
+        iyy="0.01005969"
+        iyz="-0.00047182"
+        izz="0.00034620" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_calf_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_calf_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RR_calf_joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.1223 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="RR_thigh" />
+    <child
+      link="RR_calf" />
+    <axis
+      xyz="0 1 0" />
+    <limit lower="-2.76634" upper="-0.68067" effort="260" velocity="15" />
+  </joint>
+  <link
+    name="RR_FOOT">
+    <inertial>
+      <origin
+        xyz="-0.0069944 -5.1023E-08 -0.0064736"
+        rpy="0 0 0" />
+      <mass
+        value="0.17599179" />
+      <inertia
+        ixx="0.00011775"
+        ixy="0.00000000"
+        ixz="0.00002720"
+        iyy="0.00011093"
+        iyz="0.00000000"
+        izz="0.00011386" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_FOOT.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.75294 0.75294 0.75294 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../meshes/RH_FOOT.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="RR_fixed"
+    type="fixed" dont_collapse="true">
+    <origin
+      xyz="0 0 -0.35"
+      rpy="0 0 0" />
+    <parent
+      link="RR_calf" />
+    <child
+      link="RR_FOOT" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>
